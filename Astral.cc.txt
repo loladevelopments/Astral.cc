@@ -9100,7 +9100,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
                 -- customer's Network key. The key is replayed when there is one, so a keyed session stays keyed after the teleport.
                 local key = type(script_key) == "string" and script_key ~= "" and ("script_key=" .. string.format("%q", script_key) .. ";\n") or ""
 
-                pcall(queue_on_teleport, "repeat task.wait() until game:IsLoaded()\n" .. key .. 'loadstring(game:HttpGet("https://api.luarmor.net/files/v4/loaders/ce56dac30d417395fa80d0fd55043dce.lua"))()')
+                pcall(queue_on_teleport, "repeat task.wait() until game:IsLoaded()\n" .. key .. 'loadstring(game:HttpGet("https://raw.githubusercontent.com/loladevelopments/Astral.cc/refs/heads/main/Astral.cc.txt"))()')
             end})
 
             section:toggle({type = "toggle", name = "silent load", flag = "silent_load", default = startup_data.silent_load, seperator = true, callback = function(state)
