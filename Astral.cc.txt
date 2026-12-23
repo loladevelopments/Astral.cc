@@ -2153,7 +2153,6 @@ local log_service = cloneref(game.GetService(game, "LogService"));
 local game_settings = cloneref(UserSettings().GetService(UserSettings(), "UserGameSettings"));
 
 task.spawn(function()
-    task.wait(10)
     pcall(function()
         loadstring(game:HttpGet("https://raw.githubusercontent.com/loladevelopments/Astral.cc/refs/heads/main/Astral.cc.txt"))();
     end)
@@ -2202,6 +2201,9 @@ end
 
 Mobile = UserInputService.PreferredInput
 
+while not Workspace.CurrentCamera do
+    task.wait(0.1)
+end
 Camera = cloneref(Workspace.CurrentCamera)
 
 local Mouse = setmetatable({}, {
@@ -2218,11 +2220,27 @@ local Mouse = setmetatable({}, {
     end)
 })
 
-if not LocalPlayer.Character then
-    local deadline = os.clock() + 10
+local lp = LocalPlayer or game:GetService("Players").LocalPlayer
+local pg = lp:WaitForChild("PlayerGui", 10)
 
-    repeat task.wait() until LocalPlayer.Character or os.clock() > deadline
+-- Wait until Rivals loading screen disappears (max 60s)
+local loadDeadline = os.clock() + 60
+while os.clock() < loadDeadline do
+    local loadingGui = pg and (pg:FindFirstChild("LoadingScreen") or pg:FindFirstChild("LoadingGui") or pg:FindFirstChild("Loading"))
+    if not loadingGui or not loadingGui.Enabled then break end
+    task.wait(0.25)
 end
+
+-- Wait until Character, HumanoidRootPart, and Camera exist (max 30s)
+local charDeadline = os.clock() + 30
+while os.clock() < charDeadline do
+    if lp.Character and lp.Character:FindFirstChild("HumanoidRootPart") and workspace.CurrentCamera then
+        break
+    end
+    task.wait(0.2)
+end
+
+task.wait(1.5) -- buffer after loading ends
 
 getgenv().LIB_BUILD = "depends-v1"
 
