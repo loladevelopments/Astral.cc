@@ -2078,7 +2078,7 @@ return AT
 end)() then return end
 --[==[AT:END]==]
 -- network (Rivals) - astra.cc cracked by lola readable build (drop sha256 f559b4c789645342), ported by tools/port_Astral_rivals.py
--- The menu library is Astral's "Rivals UI Library.lua" (AstralScriptsHolderAntiSkids/storage @ 7bdeb568, sha256 5c921535f73b23de),
+-- The menu library is Astral's "Rivals UI Library.lua" (SleepyScriptsHolderAntiSkids/storage @ 7bdeb568, sha256 5c921535f73b23de),
 -- embedded here (Astral_UI_SOURCE) instead of fetched at run time, with the Astral.cc's config auto save / auto load
 -- ported into it (config_store, in its prelude) and "auto load script" queueing the Astral.cc loader.
 -- Below the library is the drop itself; its only seams are marked [network].
@@ -2258,7 +2258,7 @@ do
             pending += 1
 
             task.spawn(function()
-                local url = "https://raw.githubusercontent.com/AstralScriptsHolderAntiSkids/Images/main/"..Value
+                local url = "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/Images/main/"..Value
                 local ok, data = pcall(game.HttpGet, game, url)
 
                 if not ok then
@@ -2397,22 +2397,22 @@ end)
 
     getgenv().Tahoma = RegisterFont("Tahoma", 400, "Normal", {
         Id = "Tahoma.ttf",
-        Url = "https://github.com/AstralScriptsHolderAntiSkids/OctoHook-UI/raw/refs/heads/main/fs-tahoma-8px%20(3).ttf",
+        Url = "https://github.com/SleepyScriptsHolderAntiSkids/OctoHook-UI/raw/refs/heads/main/fs-tahoma-8px%20(3).ttf",
     })
 
     getgenv().Pixel = RegisterFont("Pixel", 400, "Normal", {
         Id = "Pixel.ttf",
-        Url = "https://github.com/AstralScriptsHolderAntiSkids/vaderpaste.luau/raw/refs/heads/main/Pixel.ttf",
+        Url = "https://github.com/SleepyScriptsHolderAntiSkids/vaderpaste.luau/raw/refs/heads/main/Pixel.ttf",
     })
 
     getgenv().Minecraftia = RegisterFont("Minecraftia", 400, "Normal", {
         Id = "Minecraftia.ttf",
-        Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Minecraftia-Regular.ttf",
+        Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Minecraftia-Regular.ttf",
     })
 
     getgenv().Verdana = RegisterFont("Verdana", 400, "Normal", {
         Id = "Verdana.ttf",
-        Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Verdana-Font.ttf",
+        Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Verdana-Font.ttf",
     })
 
     Fonts["Plex"] = Font.new(Tahoma, Enum.FontWeight.Regular, Enum.FontStyle.Normal);
@@ -3655,12 +3655,12 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
         local Medium = Register_Font("Medium", 200, "Normal", {
             Id = "Medium.ttf",
-            Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-Medium.ttf",
+            Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-Medium.ttf",
         })
 
         local SemiBold = Register_Font("SemiBold", 200, "Normal", {
             Id = "SemiBold.ttf",
-            Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-SemiBold.ttf",
+            Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-SemiBold.ttf",
         })
 
         fonts = {
@@ -9674,12 +9674,12 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
         local Medium = Register_Font("Meawdawdawddium", 200, "Normal", {
             Id = "Mediumawdwad.ttf",
-            Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-Medium.ttf",
+            Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-Medium.ttf",
         })
 
         local SemiBold = Register_Font("SeawdawdawdawdmiBold", 200, "Normal", {
             Id = "SemiBoldawdawdwad.ttf",
-            Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-SemiBold.ttf",
+            Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-SemiBold.ttf",
         })
 
         fonts = {
@@ -25950,7 +25950,7 @@ return (function(...)
 	R[3] = pcall
 	R[4] = Astral_UI_GET -- [network] the menu library embedded at the top of this file, not Astral's GitHub copy
 	get_service = R[4]
-	R[137], get_service = R[3](get_service, game, "https://raw.githubusercontent.com/AstralScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20UI%20Library.lua")
+	R[137], get_service = R[3](get_service, game, "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20UI%20Library.lua")
 	R[8] = get_service
 	R[3] = not R[137]
 	if R[137] then
@@ -27065,7 +27065,7 @@ return (function(...)
 				VIEWMODEL_DISABLE_OPTIONS = R[17]
 				R[3] = pcall
 				modules = game.HttpGet
-				R[149], R[150] = R[3](modules, game, "https://raw.githubusercontent.com/AstralScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20ESP%20Library.lua")
+				R[149], R[150] = R[3](modules, game, "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20ESP%20Library.lua")
 				R[11] = R[150]
 				R[3] = not R[149]
 				if R[149] then
@@ -59480,7 +59480,7 @@ return (function(...)
 									r213.accent_refreshers = R[4]
 									shake = table.insert
 									shake(r213.accent_refreshers, cosmetic_ui_repaint)
-									MUSIC_PLAYER_URL = "https://raw.githubusercontent.com/AstralScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20Music%20Player.lua"
+									MUSIC_PLAYER_URL = "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20Music%20Player.lua"
 									shake = music_player
 									if not shake then
 										shake = {}
