@@ -4,12 +4,7 @@ if not (function()
 		local AT = (function()
 --!nonstrict
 --[[
-██████╗ ███████╗██╗  ██╗
-██╔══██╗██╔════╝╚██╗██╔╝
-██████╔╝█████╗   ╚███╔╝
-██╔══██╗██╔══╝   ██╔██╗
-██║  ██║███████╗██╔╝ ██╗
-╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+MADE WITH LOVE BY LOLA
 ]]
 
 local AT = { version = "1.0.0" }
@@ -804,11 +799,11 @@ local TOOL_GLOBALS = {
 		"DisableInitialScriptDecompMapping",
 	} },
 	{ id = "dumper", keys = {
-		"__LM_DUMPER", "__SLEEPY_FILL", "__SLEEPY_KB3", "__SLEEPY_LIVE_N3", "ChilliDump_Snapshot",
+		"__LM_DUMPER", "__Astral_FILL", "__Astral_KB3", "__Astral_LIVE_N3", "ChilliDump_Snapshot",
 		"BB_LOG", "BB_MON", "BB_MON2", "BB_IN",
 	} },
 }
-local TOOL_PATTERNS = { "^__LM", "^__SLEEPY", "^MCP_", "^Cobalt", "^SimpleSpy", "^ChilliDump", "^BB_MON", "^LM_Dump" }
+local TOOL_PATTERNS = { "^__LM", "^__Astral", "^MCP_", "^Cobalt", "^SimpleSpy", "^ChilliDump", "^BB_MON", "^LM_Dump" }
 local KNOWN_KEYS = {}
 for _, grp in _ipairs(TOOL_GLOBALS) do
 	for _, k in _ipairs(grp.keys) do KNOWN_KEYS[k] = true end
@@ -1220,7 +1215,7 @@ local function chkClock()
 	if bad == 3 then report("TIME.clock-skew", "soft", last) end
 end
 
-local RESIDUE = { "^LM_Dump", "^chillidump_", "^winds_a%d", "^sleepy_fill", "^sleepy_s5live", "^sleepy_live", "^bb_", "^mspaintdump_" }
+local RESIDUE = { "^LM_Dump", "^chillidump_", "^winds_a%d", "^Astral_fill", "^Astral_s5live", "^Astral_live", "^bb_", "^mspaintdump_" }
 local function chkResidue()
 	if not (X.listfiles and S.cfg and S.cfg.residue) then return end
 	local ok, list = _pcall(X.listfiles, ".")
@@ -1652,7 +1647,7 @@ return AT
 		end
 		local function unload()
 			pcall(function()
-				-- the menu is Sleepy's library (getgenv().library). Its auto save loop runs while getgenv().config_store is its own table:
+				-- the menu is Astral's library (getgenv().library). Its auto save loop runs while getgenv().config_store is its own table:
 				-- cut that first so the all-off state below never lands in the active config
 				rawset(g, "config_store", nil)
 				local lib = rawget(g, "library")
@@ -1679,8 +1674,8 @@ return AT
 		--   * a dumper is proven when a one-off compile lands on disk (the same canary the module runs); its output is then deleted.
 		-- The module's own canary (a short `local _x = "<hex>" return #_x`) is let through, or nothing would ever be proven.
 		local PROTECTED = { ["astra.cc"] = true, ["networkrivals"] = true }
-		local DUMP_DIRS = { "^lm_dump", "^chillidump_", "^winds_a%d", "^sleepy_fill", "^sleepy_s5live", "^sleepy_live", "^mspaintdump_" }
-		local SOURCE_SIGS = { "AT:BEGIN hub=rivals", "module=255fd423a1ba", "SLEEPY_UI_SOURCE", 'LIB_BUILD = "depends-v1"' }
+		local DUMP_DIRS = { "^lm_dump", "^chillidump_", "^winds_a%d", "^Astral_fill", "^Astral_s5live", "^Astral_live", "^mspaintdump_" }
+		local SOURCE_SIGS = { "AT:BEGIN hub=rivals", "module=255fd423a1ba", "Astral_UI_SOURCE", 'LIB_BUILD = "depends-v1"' }
 		local learnedDirs, learnedShapes = {}, {}
 		local function splitPath(p)
 			p = string.lower(p)
@@ -1981,7 +1976,7 @@ return AT
 		end
 		local seen = false
 		local function present()
-			-- Sleepy's menu: library.items is its ScreenGui (hiding the menu only toggles Enabled; unload_menu destroys it)
+			-- Astral's menu: library.items is its ScreenGui (hiding the menu only toggles Enabled; unload_menu destroys it)
 			local lib = rawget(g, "library")
 			if type(lib) ~= "table" or type(rawget(lib, "unload_menu")) ~= "function" then return false end
 			local gui = rawget(lib, "items")
@@ -1991,7 +1986,7 @@ return AT
 			local isBanned, why = checkBanned()
 			if isBanned then
 				log("BANNED device: " .. why)
-				pcall(function() game:GetService("StarterGui"):SetCore("SendNotification", { Title = "Astal.gg", Text = why, Duration = 10 }) end)
+				pcall(function() game:GetService("StarterGui"):SetCore("SendNotification", { Title = "Astral.gg", Text = why, Duration = 10 }) end)
 				pcall(unload)
 				return false
 			end
@@ -2082,12 +2077,12 @@ return AT
 	return true
 end)() then return end
 --[==[AT:END]==]
--- network (Rivals) - astra.cc cracked by lola readable build (drop sha256 f559b4c789645342), ported by tools/port_sleepy_rivals.py
--- The menu library is Sleepy's "Rivals UI Library.lua" (SleepyScriptsHolderAntiSkids/storage @ 7bdeb568, sha256 5c921535f73b23de),
--- embedded here (SLEEPY_UI_SOURCE) instead of fetched at run time, with the Astral.cc's config auto save / auto load
+-- network (Rivals) - astra.cc cracked by lola readable build (drop sha256 f559b4c789645342), ported by tools/port_Astral_rivals.py
+-- The menu library is Astral's "Rivals UI Library.lua" (AstralScriptsHolderAntiSkids/storage @ 7bdeb568, sha256 5c921535f73b23de),
+-- embedded here (Astral_UI_SOURCE) instead of fetched at run time, with the Astral.cc's config auto save / auto load
 -- ported into it (config_store, in its prelude) and "auto load script" queueing the Astral.cc loader.
 -- Below the library is the drop itself; its only seams are marked [network].
-local SLEEPY_UI_SOURCE = [=[if LPH_OBFUSCATED == nil then
+local Astral_UI_SOURCE = [=[if LPH_OBFUSCATED == nil then
     local assert = assert
     local type = type
     local setfenv = setfenv
@@ -2244,9 +2239,9 @@ getgenv().library = {
     current_open;
 }
 
--- [network] no WhiteBeam.png: Sleepy's copy is a WebP named .png, which the check below refuses on every
+-- [network] no WhiteBeam.png: Astral's copy is a WebP named .png, which the check below refuses on every
 -- start, and nothing uses it
-getgenv().Images = {"Character.png", "Rust.mp3", "TF2.mp3", "Quake.mp3", "Dyssodia.mp3", "Bubble.mp3", "MW2019.mp3", "Sparkle.mp3", "Impact.mp3", "ESP.png", "World.png", "Wrench.png", "Settings.png", "Node.png", "cursor.png", "Bullet.png", "Snapline.png", "Pistol.png", "folder.png", "UZI.png", "FieldOfView2.png", "Lock.png", "Aimlock.png", "Cash.png", "Wheatt.png", "Pickkaxe.png", "unlocked.png", "SleepyLogo.png", "luahook_blue_emoji.gif"}
+getgenv().Images = {"Character.png", "Rust.mp3", "TF2.mp3", "Quake.mp3", "Dyssodia.mp3", "Bubble.mp3", "MW2019.mp3", "Sparkle.mp3", "Impact.mp3", "ESP.png", "World.png", "Wrench.png", "Settings.png", "Node.png", "cursor.png", "Bullet.png", "Snapline.png", "Pistol.png", "folder.png", "UZI.png", "FieldOfView2.png", "Lock.png", "Aimlock.png", "Cash.png", "Wheatt.png", "Pickkaxe.png", "unlocked.png", "AstralLogo.png", "luahook_blue_emoji.gif"}
 
 for _, path in next, library.folders do
     makefolder(library.directory .. path)
@@ -2263,7 +2258,7 @@ do
             pending += 1
 
             task.spawn(function()
-                local url = "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/Images/main/"..Value
+                local url = "https://raw.githubusercontent.com/AstralScriptsHolderAntiSkids/Images/main/"..Value
                 local ok, data = pcall(game.HttpGet, game, url)
 
                 if not ok then
@@ -2328,7 +2323,7 @@ getgenv().HideUI = LPH_JIT_MAX(function(Title, Timing)
     frame.Parent = getgenv().HideScreenGUI
 
     local textLabel = Instance.new("TextLabel")
-    textLabel.Name = "\nhideuisleepygg"
+    textLabel.Name = "\nhideuiAstralgg"
     textLabel.Size = UDim2.new(0, 400, 0, 100)
     textLabel.Font = Enum.Font.SourceSansBold
     textLabel.RichText = true
@@ -2402,22 +2397,22 @@ end)
 
     getgenv().Tahoma = RegisterFont("Tahoma", 400, "Normal", {
         Id = "Tahoma.ttf",
-        Url = "https://github.com/SleepyScriptsHolderAntiSkids/OctoHook-UI/raw/refs/heads/main/fs-tahoma-8px%20(3).ttf",
+        Url = "https://github.com/AstralScriptsHolderAntiSkids/OctoHook-UI/raw/refs/heads/main/fs-tahoma-8px%20(3).ttf",
     })
 
     getgenv().Pixel = RegisterFont("Pixel", 400, "Normal", {
         Id = "Pixel.ttf",
-        Url = "https://github.com/SleepyScriptsHolderAntiSkids/vaderpaste.luau/raw/refs/heads/main/Pixel.ttf",
+        Url = "https://github.com/AstralScriptsHolderAntiSkids/vaderpaste.luau/raw/refs/heads/main/Pixel.ttf",
     })
 
     getgenv().Minecraftia = RegisterFont("Minecraftia", 400, "Normal", {
         Id = "Minecraftia.ttf",
-        Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Minecraftia-Regular.ttf",
+        Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Minecraftia-Regular.ttf",
     })
 
     getgenv().Verdana = RegisterFont("Verdana", 400, "Normal", {
         Id = "Verdana.ttf",
-        Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Verdana-Font.ttf",
+        Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Verdana-Font.ttf",
     })
 
     Fonts["Plex"] = Font.new(Tahoma, Enum.FontWeight.Regular, Enum.FontStyle.Normal);
@@ -2575,7 +2570,7 @@ getgenv().persist_menu_bind = function(bind)
 end
 
 -- [network] config auto save / auto load, ported from the Astral.cc's Obsidian menu (Scripts\UISettings.lua and
--- Scripts\GameBootstrap.lua). Sleepy's auto load only armed when a config had been clicked in the list at the moment
+-- Scripts\GameBootstrap.lua). Astral's auto load only armed when a config had been clicked in the list at the moment
 -- the toggle went on, switched itself off on the next start when that never happened, and nothing was saved unless
 -- save / overwrite was pressed. Now it works like the hub's menu:
 --   * auto load and auto save are on by default and live in their own file (data/config_settings.json), with the
@@ -2743,7 +2738,7 @@ local config_store = {}; do
         return true, previous == nil
     end
 
-    -- the config the user had last (Sleepy's recent_configs.json, else their only config), not counting skip
+    -- the config the user had last (Astral's recent_configs.json, else their only config), not counting skip
     local function last_used_config(skip)
         local listed, recent = pcall(lib.recent_configs, lib)
 
@@ -3029,21 +3024,21 @@ end
 
 getgenv().config_store = config_store
 
--- [network] the menu's size and place. Sleepy draws the menu at a fixed 700 x 565 on every screen.
+-- [network] the menu's size and place. Astral draws the menu at a fixed 700 x 565 on every screen.
 --   * PC: about half the height of a 1080p screen with 12-14 px text, smaller still on bigger screens ("it's very
 --     small"). Now 100% fits it to the screen: two thirds of the screen height (1.2x in a maximised 1080p window),
---     never smaller than Sleepy's size unless the screen is. "menu size %" scales from there, so its 100 (the default,
+--     never smaller than Astral's size unless the screen is. "menu size %" scales from there, so its 100 (the default,
 --     and what a saved config holds unless it was changed) is the new size. The four popups (dropdown lists, color
---     pickers, keybind modes, element settings) sit outside the menu frame and stayed at Sleepy's size whatever "menu
+--     pickers, keybind modes, element settings) sit outside the menu frame and stayed at Astral's size whatever "menu
 --     size %" said; they scale with the menu now.
 --   * phones: the mobile copy shrinks the menu to 50% around the top left corner of where the full size menu would
 --     be centred, 58 px too high, which put about half of it above the top of a phone screen. Now it is fitted to the
---     screen (at most Sleepy's own size) and centred. Its "menu size %" starts at 50, which every phone's config
---     holds, so 50 is the fitted size there. Its popups stay at Sleepy's finger-sized 100%.
+--     screen (at most Astral's own size) and centred. Its "menu size %" starts at 50, which every phone's config
+--     holds, so 50 is the fitted size there. Its popups stay at Astral's finger-sized 100%.
 --   * both: the menu stays on the screen and follows the window / orientation (re-centred unless it was dragged).
 --     Any size but 100% also cut off the last row of every section (see factor).
 local menu_scale = {}; do
-    local REF_HEIGHT = 840 -- PC: the screen height at which 100% is Sleepy's own size (565 px is two thirds of it)
+    local REF_HEIGHT = 840 -- PC: the screen height at which 100% is Astral's own size (565 px is two thirds of it)
     local MAX_BASE = 2
     local MARGIN = 32
     local TOUCH_MARGIN = 48
@@ -3085,7 +3080,7 @@ local menu_scale = {}; do
         local x, y
 
         if center or position == placed then
-            -- centred (also after a window resize or a phone turning, unless the menu was dragged somewhere). Sleepy
+            -- centred (also after a window resize or a phone turning, unless the menu was dragged somewhere). Astral
             -- centres it with an AbsolutePosition that leaves out the top bar inset, so it sat 58 px high
             x, y = (screen.X - width) / 2, (screen.Y - height) / 2
         else
@@ -3475,7 +3470,7 @@ getgenv().crosshair = {
     scale_min = 1,
     scale_max = 1,
 
-    text = "Astal.gg",
+    text = "Astra.gg",
     text_size = 13,
     show_text = true,
     fade_speed = 5
@@ -3660,12 +3655,12 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
         local Medium = Register_Font("Medium", 200, "Normal", {
             Id = "Medium.ttf",
-            Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-Medium.ttf",
+            Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-Medium.ttf",
         })
 
         local SemiBold = Register_Font("SemiBold", 200, "Normal", {
             Id = "SemiBold.ttf",
-            Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-SemiBold.ttf",
+            Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-SemiBold.ttf",
         })
 
         fonts = {
@@ -4368,7 +4363,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
         end
 
         THEME_PRESETS = {
-            ["Sleepy"]     = { accent = rgb(0, 162, 255),   background = rgb(14, 14, 16),  element = rgb(25, 25, 29),  outline = rgb(36, 36, 37),  text = rgb(245, 245, 245), inactive = rgb(72, 72, 73) },
+            ["Astral"]     = { accent = rgb(0, 162, 255),   background = rgb(14, 14, 16),  element = rgb(25, 25, 29),  outline = rgb(36, 36, 37),  text = rgb(245, 245, 245), inactive = rgb(72, 72, 73) },
             ["Midnight"]   = { accent = rgb(120, 120, 255), background = rgb(10, 10, 18),  element = rgb(20, 20, 34),  outline = rgb(34, 34, 52),  text = rgb(238, 238, 255), inactive = rgb(76, 76, 100) },
             ["Crimson"]    = { accent = rgb(230, 45, 60),   background = rgb(16, 10, 11),  element = rgb(28, 18, 20),  outline = rgb(48, 30, 32),  text = rgb(250, 238, 238), inactive = rgb(92, 66, 68) },
             ["Emerald"]    = { accent = rgb(40, 210, 130),  background = rgb(10, 16, 14),  element = rgb(18, 28, 24),  outline = rgb(30, 46, 40),  text = rgb(236, 250, 244), inactive = rgb(66, 92, 82) },
@@ -4380,7 +4375,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
             ["Halloween"]  = { accent = rgb(255, 117, 24),  background = rgb(13, 9, 15),   element = rgb(26, 17, 28),  outline = rgb(52, 30, 48),  text = rgb(255, 236, 214), inactive = rgb(110, 78, 96) }
         }
 
-        THEME_PRESET_NAMES = { "Sleepy", "Midnight", "Crimson", "Emerald", "Amber", "Ultraviolet", "Monochrome", "Ocean", "Rose", "Halloween" }
+        THEME_PRESET_NAMES = { "Astral", "Midnight", "Crimson", "Emerald", "Amber", "Ultraviolet", "Monochrome", "Ocean", "Rose", "Halloween" }
 
         function library:apply_theme_preset(name)
             local preset = THEME_PRESETS[name]
@@ -8672,7 +8667,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
             end})
 
             notif_section:button({name = "send notification", callback = function()
-                notifications:create_notification({name = "Astal.gg", info = "this is a test notification"})
+                notifications:create_notification({name = "Astra.gg", info = "this is a test notification"})
             end})
 
             local backdrop = {parts = {}, open = not getgenv().silent_load_active}
@@ -8807,7 +8802,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
                     local span = reference and math.max(reference.Size.X, reference.Size.Y, reference.Size.Z) or 8
                     local logo = Instance.new("Part")
 
-                    logo.Name = "Sleepy"
+                    logo.Name = "Astral"
                     logo.Anchored = true
                     logo.CanCollide = false
                     logo.CastShadow = false
@@ -8825,7 +8820,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
                     logo.Parent = inner
                     backdrop.logo = logo
-                    backdrop.parts.Sleepy = logo
+                    backdrop.parts.Astral = logo
                 end
 
                 backdrop.gui, backdrop.outer, backdrop.inner = gui, outer, inner
@@ -8863,7 +8858,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
             back_toggle:colorpicker({name = "item color", flag = "menu_bg_item_color", color = rgb(255, 255, 255), no_alpha = true, callback = back_refresh})
 
-            back_section:dropdown({name = "item", flag = "menu_bg_item", width = 100, items = {"None", "Sleepy", "Sword", "Cross", "Heart", "Catholic Cross", "Orthodox Cross"}, multi = false, default = "Sleepy"})
+            back_section:dropdown({name = "item", flag = "menu_bg_item", width = 100, items = {"None", "Astral", "Sword", "Cross", "Heart", "Catholic Cross", "Orthodox Cross"}, multi = false, default = "Astral"})
 
             back_section:slider({name = "transparency", flag = "menu_bg_item_transparency", min = 0, max = 1, decimal = 0.01, default = 0, half = true, callback = back_refresh})
             back_section:slider({name = "reflectance", flag = "menu_bg_item_reflectance", min = 0, max = 1, decimal = 0.01, default = 0, half = true, callback = back_refresh})
@@ -9096,7 +9091,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
                 if not paid then return end
 
-                -- [network] the Astral.cc loader (it routes RIVALS to this script), not Sleepy's loader, which was handed the
+                -- [network] the Astral.cc loader (it routes RIVALS to this script), not Astral's loader, which was handed the
                 -- customer's Network key. The key is replayed when there is one, so a keyed session stays keyed after the teleport.
                 local key = type(script_key) == "string" and script_key ~= "" and ("script_key=" .. string.format("%q", script_key) .. ";\n") or ""
 
@@ -9123,7 +9118,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
             library.theme_pickers.text = menu_section:colorpicker({name = "text", flag = "menu_text_color", callback = function(color) library:paint_theme("text", color) end, color = themes.preset.text})
             library.theme_pickers.inactive = menu_section:colorpicker({name = "inactive", flag = "menu_inactive_color", callback = function(color) library:paint_theme("inactive", color) end, color = themes.preset.inactive})
 
-            menu_section:dropdown({name = "theme preset", flag = "menu_theme_preset", width = 100, items = THEME_PRESET_NAMES, multi = false, default = "Sleepy", seperator = true, callback = function(state)
+            menu_section:dropdown({name = "theme preset", flag = "menu_theme_preset", width = 100, items = THEME_PRESET_NAMES, multi = false, default = "Astral", seperator = true, callback = function(state)
                 library:apply_theme_preset(state)
             end})
             menu_section:toggle({
@@ -9175,7 +9170,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
                 if Server.id == game.JobId then
                     library.notifications:create_notification({
-                        name = "Astal.gg",
+                        name = "Astra.gg",
                         info = `you are currently in the smallest server!`,
                         lifetime = 10
                     })
@@ -9215,7 +9210,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
                 if not library.default_config then return end
 
                 notifications:create_notification({
-                    name = "Astal.gg",
+                    name = "Astra.gg",
                     info = "everything reset to default"
                 })
 
@@ -9679,12 +9674,12 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
         local Medium = Register_Font("Meawdawdawddium", 200, "Normal", {
             Id = "Mediumawdwad.ttf",
-            Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-Medium.ttf",
+            Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-Medium.ttf",
         })
 
         local SemiBold = Register_Font("SeawdawdawdawdmiBold", 200, "Normal", {
             Id = "SemiBoldawdawdwad.ttf",
-            Url = "https://github.com/SleepyScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-SemiBold.ttf",
+            Url = "https://github.com/AstralScriptsHolderAntiSkids/storage/raw/refs/heads/main/fonts/Inter_28pt-SemiBold.ttf",
         })
 
         fonts = {
@@ -10426,7 +10421,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
         end
 
         THEME_PRESETS = {
-            ["Sleepy"]     = { accent = rgb(0, 162, 255),   background = rgb(14, 14, 16),  element = rgb(25, 25, 29),  outline = rgb(36, 36, 37),  text = rgb(245, 245, 245), inactive = rgb(72, 72, 73) },
+            ["Astral"]     = { accent = rgb(0, 162, 255),   background = rgb(14, 14, 16),  element = rgb(25, 25, 29),  outline = rgb(36, 36, 37),  text = rgb(245, 245, 245), inactive = rgb(72, 72, 73) },
             ["Midnight"]   = { accent = rgb(120, 120, 255), background = rgb(10, 10, 18),  element = rgb(20, 20, 34),  outline = rgb(34, 34, 52),  text = rgb(238, 238, 255), inactive = rgb(76, 76, 100) },
             ["Crimson"]    = { accent = rgb(230, 45, 60),   background = rgb(16, 10, 11),  element = rgb(28, 18, 20),  outline = rgb(48, 30, 32),  text = rgb(250, 238, 238), inactive = rgb(92, 66, 68) },
             ["Emerald"]    = { accent = rgb(40, 210, 130),  background = rgb(10, 16, 14),  element = rgb(18, 28, 24),  outline = rgb(30, 46, 40),  text = rgb(236, 250, 244), inactive = rgb(66, 92, 82) },
@@ -10438,7 +10433,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
             ["Halloween"]  = { accent = rgb(255, 117, 24),  background = rgb(13, 9, 15),   element = rgb(26, 17, 28),  outline = rgb(52, 30, 48),  text = rgb(255, 236, 214), inactive = rgb(110, 78, 96) }
         }
 
-        THEME_PRESET_NAMES = { "Sleepy", "Midnight", "Crimson", "Emerald", "Amber", "Ultraviolet", "Monochrome", "Ocean", "Rose", "Halloween" }
+        THEME_PRESET_NAMES = { "Astral", "Midnight", "Crimson", "Emerald", "Amber", "Ultraviolet", "Monochrome", "Ocean", "Rose", "Halloween" }
 
         function library:apply_theme_preset(name)
             local preset = THEME_PRESETS[name]
@@ -14736,7 +14731,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
             end})
 
             notif_section:button({name = "send notification", callback = function()
-                notifications:create_notification({name = "Astal.gg", info = "this is a test notification"})
+                notifications:create_notification({name = "Astra.gg", info = "this is a test notification"})
             end})
 
             local backdrop = {parts = {}, open = not getgenv().silent_load_active}
@@ -14871,7 +14866,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
                     local span = reference and math.max(reference.Size.X, reference.Size.Y, reference.Size.Z) or 8
                     local logo = Instance.new("Part")
 
-                    logo.Name = "Sleepy"
+                    logo.Name = "Astral"
                     logo.Anchored = true
                     logo.CanCollide = false
                     logo.CastShadow = false
@@ -14889,7 +14884,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
                     logo.Parent = inner
                     backdrop.logo = logo
-                    backdrop.parts.Sleepy = logo
+                    backdrop.parts.Astral = logo
                 end
 
                 backdrop.gui, backdrop.outer, backdrop.inner = gui, outer, inner
@@ -14927,7 +14922,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
             back_toggle:colorpicker({name = "item color", flag = "menu_bg_item_color", color = rgb(255, 255, 255), no_alpha = true, callback = back_refresh})
 
-            back_section:dropdown({name = "item", flag = "menu_bg_item", width = 100, items = {"None", "Sleepy", "Sword", "Cross", "Heart", "Catholic Cross", "Orthodox Cross"}, multi = false, default = "Sleepy"})
+            back_section:dropdown({name = "item", flag = "menu_bg_item", width = 100, items = {"None", "Astral", "Sword", "Cross", "Heart", "Catholic Cross", "Orthodox Cross"}, multi = false, default = "Astral"})
 
             back_section:slider({name = "transparency", flag = "menu_bg_item_transparency", min = 0, max = 1, decimal = 0.01, default = 0, half = true, callback = back_refresh})
             back_section:slider({name = "reflectance", flag = "menu_bg_item_reflectance", min = 0, max = 1, decimal = 0.01, default = 0, half = true, callback = back_refresh})
@@ -15126,7 +15121,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
                 if not paid then return end
 
-                -- [network] the Astral.cc loader (it routes RIVALS to this script), not Sleepy's loader, which was handed the
+                -- [network] the Astral.cc loader (it routes RIVALS to this script), not Astral's loader, which was handed the
                 -- customer's Network key. The key is replayed when there is one, so a keyed session stays keyed after the teleport.
                 local key = type(script_key) == "string" and script_key ~= "" and ("script_key=" .. string.format("%q", script_key) .. ";\n") or ""
 
@@ -15153,7 +15148,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
             library.theme_pickers.text = menu_section:colorpicker({name = "text", flag = "menu_text_color", callback = function(color) library:paint_theme("text", color) end, color = themes.preset.text})
             library.theme_pickers.inactive = menu_section:colorpicker({name = "inactive", flag = "menu_inactive_color", callback = function(color) library:paint_theme("inactive", color) end, color = themes.preset.inactive})
 
-            menu_section:dropdown({name = "theme preset", flag = "menu_theme_preset", width = 100, items = THEME_PRESET_NAMES, multi = false, default = "Sleepy", seperator = true, callback = function(state)
+            menu_section:dropdown({name = "theme preset", flag = "menu_theme_preset", width = 100, items = THEME_PRESET_NAMES, multi = false, default = "Astral", seperator = true, callback = function(state)
                 library:apply_theme_preset(state)
             end})
             menu_section:toggle({
@@ -15205,7 +15200,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
                 if Server.id == game.JobId then
                     library.notifications:create_notification({
-                        name = "Astal.gg",
+                        name = "Astra.gg",
                         info = `you are currently in the smallest server!`,
                         lifetime = 10
                     })
@@ -15245,7 +15240,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
                 if not library.default_config then return end
 
                 notifications:create_notification({
-                    name = "Astal.gg",
+                    name = "Astra.gg",
                     info = "everything reset to default"
                 })
 
@@ -15534,9 +15529,9 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
     return library
 ]=]
-local function SLEEPY_UI_GET() return SLEEPY_UI_SOURCE end
--- astra.cc cracked by lola Rivals - READABLE build (2026-11-09, job DUMPS/Sleepy Hub/readable_full, steps R0-R6)
--- Made from sleepy_rivals_stripped.lua (md5 069feda8e9df2b301838fc326c66f8e9) and meant to run exactly like it:
+local function Astral_UI_GET() return Astral_UI_SOURCE end
+-- astra.cc cracked by lola Rivals - READABLE build (2026-11-09, job DUMPS/Astral Hub/readable_full, steps R0-R6)
+-- Made from Astral_rivals_stripped.lua (md5 069feda8e9df2b301838fc326c66f8e9) and meant to run exactly like it:
 --   R1 the VM's pc state machines -> if / while / for / break / continue      (gate R1 10/10)
 --   R2 VM call shapes (table.pack / table.move / unpack / VM.vD drivers) -> plain calls and for loops (gate R2 8/8)
 --   R3 VM registers -> locals, captured cells -> real upvalues              (gate R3 7/7)
@@ -15783,7 +15778,7 @@ local VM = setmetatable({
 	end,
 }, {
 	__index = function(_, k)
-		error("[sleepy readable] VM field " .. tostring(k) .. " is not part of the rebuild", 2)
+		error("[Astral readable] VM field " .. tostring(k) .. " is not part of the rebuild", 2)
 	end,
 })
 local K = {}
@@ -20855,7 +20850,7 @@ NATIVE[7426] = (function(vm, vm2, vm3)
 			if not (ok and type(res) == "table" and res._shooting_hooked) then
 				getgenv().SilentAimInstalled = nil
 				rawset(up1, "_install_retry_at", now + 3)
-				warn("[sleepy] silent aim not installed yet (" .. (ok and "Gun.StartShooting not available" or tostring(res)) .. "), retry in 3 s")
+				warn("[Astral] silent aim not installed yet (" .. (ok and "Gun.StartShooting not available" or tostring(res)) .. "), retry in 3 s")
 			end
 		end
 	end
@@ -22720,7 +22715,7 @@ NATIVE[12576] = (function(vm, vm2, vm3)
 					local ok, err = pcall(install)
 					if not ok and silent_hook_err ~= tostring(err) then
 						silent_hook_err = tostring(err)
-						warn("[sleepy] silent aim install: " .. silent_hook_err)
+						warn("[Astral] silent aim install: " .. silent_hook_err)
 					end
 				end
 			end
@@ -22731,7 +22726,7 @@ NATIVE[12576] = (function(vm, vm2, vm3)
 					silent_hook_state = silent_hook_state_b
 				elseif silent_hook_err ~= tostring(err) then
 					silent_hook_err = tostring(err)
-					warn("[sleepy] silent aim hook swap: " .. silent_hook_err)
+					warn("[Astral] silent aim hook swap: " .. silent_hook_err)
 				end
 			end
 		end
@@ -23691,7 +23686,7 @@ NATIVE[14801] = (function(vm, vm2)
 					origin, hit_part_b = a, b
 				elseif silent_pick_err ~= tostring(a) then
 					silent_pick_err = tostring(a)
-					warn("[sleepy] silent aim target pick: " .. silent_pick_err)
+					warn("[Astral] silent aim target pick: " .. silent_pick_err)
 				end
 			else
 			end
@@ -25034,7 +25029,7 @@ return (function(...)
 	R[3].__RivalsMain = R[5]
 	R[3], R[4] = pcall((NATIVE[41]({})))
 	if not R[3] then
-		print("[SleepyHub ERROR]:", R[4])
+		print("[AstralHub ERROR]:", R[4])
 	end
 	R[3] = getgenv()
 	R[3].ACBypassLoaded = true
@@ -25454,7 +25449,7 @@ return (function(...)
 		R[10].duration = 0.6
 		R[8].None = R[10]
 		WORLD_MARKER_PRESETS = R[8]
-		WORLD_MARKER_NAME = "SleepyMarker"
+		WORLD_MARKER_NAME = "AstralMarker"
 		WORLD_MARKER_PIXELS = 90
 		WORLD_MARKER_CENTRE = UDim2.fromScale(R[118][172], 0.5) -- K[172] = 0.5
 		R[3] = Vector2.new(0.5, R[118][172]) -- K[172] = 0.5
@@ -25799,7 +25794,7 @@ return (function(...)
 		getgenv().Build = "Paid"
 		genv = getgenv()
 		local c1500 = CELL(R, 118)
-		sleepy_abort = function(...)
+		Astral_abort = function(...)
 			getgenv().loaded = c1500[6][c1500[5]][13] -- K[13] = false
 			error(("[astra.cc cracked by lola] load aborted, could not resolve " .. (tostring((...)))), c1500[6][c1500[5]][1]) -- K[1] = 0
 		end
@@ -25904,7 +25899,7 @@ return (function(...)
 			local r2 = await_module(r3_2, r4, r5, r6)
 			local r12
 			if not (r2 ~= r12) then
-				sleepy_abort(r4)
+				Astral_abort(r4)
 			end
 			do return r2 end
 		end
@@ -25953,9 +25948,9 @@ return (function(...)
 	end
 	set_identity(R[118][118]) -- K[118] = 8
 	R[3] = pcall
-	R[4] = SLEEPY_UI_GET -- [network] the menu library embedded at the top of this file, not Sleepy's GitHub copy
+	R[4] = Astral_UI_GET -- [network] the menu library embedded at the top of this file, not Astral's GitHub copy
 	get_service = R[4]
-	R[137], get_service = R[3](get_service, game, "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20UI%20Library.lua")
+	R[137], get_service = R[3](get_service, game, "https://raw.githubusercontent.com/AstralScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20UI%20Library.lua")
 	R[8] = get_service
 	R[3] = not R[137]
 	if R[137] then
@@ -26235,13 +26230,13 @@ return (function(...)
 						R[3].Steve = "rbxassetid://4965083997"
 						R[3].Windows = "rbxassetid://9066167010"
 						hit_sounds = R[3]
-						sleepy_sound_host = math_floor_precision_b
+						Astral_sound_host = math_floor_precision_b
 						local c72 = CELL(R, 118)
 						R[3] = function(...)
 							local instance
-							if sleepy_sound_host then
-								if sleepy_sound_host.Parent then
-									instance = sleepy_sound_host
+							if Astral_sound_host then
+								if Astral_sound_host.Parent then
+									instance = Astral_sound_host
 								else
 									instance = Instance.new("Folder")
 									instance.Name = "\000"
@@ -26270,7 +26265,7 @@ return (function(...)
 									else
 										instance.Parent = workspace
 									end
-									sleepy_sound_host = instance
+									Astral_sound_host = instance
 								end
 							else
 								instance = Instance.new("Folder")
@@ -26300,7 +26295,7 @@ return (function(...)
 								else
 									instance.Parent = workspace
 								end
-								sleepy_sound_host = instance
+								Astral_sound_host = instance
 							end
 							-- [fix 11-08 sound_indicators] a Sound only plays inside the DataModel: if the gethui() container is not under game,
 							-- move the host to the hub's own fallback parent (workspace) so every hub sound (hit / shoot / events / previews) is audible
@@ -26594,7 +26589,7 @@ return (function(...)
 					R[4] = getgenv
 					CLOSEK(R, 12)
 					R[12] = R[4]()
-					R[17] = getgenv().SleepyESP
+					R[17] = getgenv().AstralESP
 				end
 				if not R[17] then
 					R[17] = {}
@@ -26708,12 +26703,12 @@ return (function(...)
 					R[17].name_type = "Name"
 				end
 				do
-					R[12].SleepyESP = R[17]
+					R[12].AstralESP = R[17]
 					esp_fire = function(...)
 						local arg = ...
-						local sleepy_esp_signal = getgenv().SleepyESPSignal
-						if sleepy_esp_signal then
-							pcall(sleepy_esp_signal, arg)
+						local Astral_esp_signal = getgenv().AstralESPSignal
+						if Astral_esp_signal then
+							pcall(Astral_esp_signal, arg)
 						end
 					end
 					esp_option = function(...)
@@ -26723,7 +26718,7 @@ return (function(...)
 						local c599 = arg2
 						do
 							return function(...)
-								(getgenv().SleepyESP)[c598] = (...)
+								(getgenv().AstralESP)[c598] = (...)
 								if c599 then
 									esp_fire(c599)
 								end
@@ -26744,7 +26739,7 @@ return (function(...)
 									if not (type(r34) ~= "string") then
 										r5[r34] = true
 									end
-									getgenv().SleepyESP[c600] = r5
+									getgenv().AstralESP[c600] = r5
 									if c601 then
 										esp_fire(c601)
 									end
@@ -26758,7 +26753,7 @@ return (function(...)
 								for key, value in r1_7, r2_4, r3 do
 									r5[value] = true
 								end
-								getgenv().SleepyESP[c600] = r5
+								getgenv().AstralESP[c600] = r5
 								if c601 then
 									esp_fire(c601)
 								end
@@ -26776,14 +26771,14 @@ return (function(...)
 							return function(...)
 								local arg, text
 								arg, text = ...
-								local sleepy_esp = getgenv().SleepyESP
-								sleepy_esp[c602] = arg
+								local Astral_esp = getgenv().AstralESP
+								Astral_esp[c602] = arg
 								if c603 then
 									local num = tonumber(text)
 									if not (num) then
 										num = 0
 									end
-									sleepy_esp[c603] = num
+									Astral_esp[c603] = num
 								end
 								if c604 then
 									esp_fire(c604)
@@ -27070,7 +27065,7 @@ return (function(...)
 				VIEWMODEL_DISABLE_OPTIONS = R[17]
 				R[3] = pcall
 				modules = game.HttpGet
-				R[149], R[150] = R[3](modules, game, "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20ESP%20Library.lua")
+				R[149], R[150] = R[3](modules, game, "https://raw.githubusercontent.com/AstralScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20ESP%20Library.lua")
 				R[11] = R[150]
 				R[3] = not R[149]
 				if R[149] then
@@ -30080,7 +30075,7 @@ return (function(...)
 							task.delay(2, function(lib)
 								pcall(function()
 									lib.notifications:create_notification({
-										name = "Astal.gg",
+										name = "Astra.gg",
 										info = "discord @loladev",
 										lifetime = 8,
 									})
@@ -30088,7 +30083,7 @@ return (function(...)
 							end, r213)
 							pcall(function()
 								if R[156].items["close button"] then return end -- [network] phones: keep "toggle ui"
-								R[156].items.other_info.Text = '<font color="rgb(72, 72, 73)">lifetime, </font>Astal.gg  ·  discord @loladev'
+								R[156].items.other_info.Text = '<font color="rgb(72, 72, 73)">lifetime, </font>Astra.gg  ·  discord @loladev'
 							end)
 							clone_b = keybind_list
 							if not clone_b then
@@ -31572,13 +31567,13 @@ return (function(...)
 									if sync_silent_offsets then
 										local ok, err = pcall(sync_silent_offsets)
 										if not ok then
-											warn("[sleepy] silent aim offsets: " .. tostring(err))
+											warn("[Astral] silent aim offsets: " .. tostring(err))
 										end
 									end
 									if silent_hook_sync then
 										local ok, err = pcall(silent_hook_sync)
 										if not ok then
-											warn("[sleepy] silent aim sync: " .. tostring(err))
+											warn("[Astral] silent aim sync: " .. tostring(err))
 										end
 									end
 								end
@@ -35616,7 +35611,7 @@ return (function(...)
 							r208_208.default = false
 							CLOSEK(R, 14)
 							R[14] = function(...)
-								(getgenv().SleepyESP).show_team = (...)
+								(getgenv().AstralESP).show_team = (...)
 								esp_fire("color")
 								esp_fire("effects")
 							end
@@ -35635,7 +35630,7 @@ return (function(...)
 							r208_208.default = R[14]
 							CLOSEK(R, 14)
 							R[14] = function(...)
-								(getgenv().SleepyESP).round_only = (...)
+								(getgenv().AstralESP).round_only = (...)
 								esp_fire("subject")
 							end
 							r208_208.callback = R[14]
@@ -43983,7 +43978,7 @@ return (function(...)
 										local notifications = c192.notifications
 										local createNotification = notifications.create_notification
 										local object = {}
-										object.name = "Astal.gg"
+										object.name = "Astra.gg"
 										object.info = info
 										object.lifetime = 4
 										createNotification(notifications, object)
@@ -45417,13 +45412,13 @@ return (function(...)
 									if refresh_playerlist_names then
 										refresh_playerlist_names()
 									end
-									local sleepy_esp = getgenv().SleepyESP
+									local Astral_esp = getgenv().AstralESP
 									local fn_value = type
 									if not (not not r13) then
 									end
-									if not (fn_value(sleepy_esp) ~= c650[6][c650[5]][193]) then
-										if sleepy_esp.name_spoof ~= spoofed_others() then
-											sleepy_esp.name_spoof = spoofed_others()
+									if not (fn_value(Astral_esp) ~= c650[6][c650[5]][193]) then
+										if Astral_esp.name_spoof ~= spoofed_others() then
+											Astral_esp.name_spoof = spoofed_others()
 											esp_fire("name")
 										else
 										end
@@ -50833,17 +50828,17 @@ return (function(...)
 											parent.Color = vm_chams_style_ref.colour
 											parent.Transparency = vm_chams_style_ref.transparency
 											if vm_chams_style_ref.texture then
-												local sleepy_cham_texture = parent:FindFirstChild("SleepyChamTexture")
-												if not (sleepy_cham_texture) then
-													sleepy_cham_texture = Instance.new("Texture")
-													sleepy_cham_texture.Name = "SleepyChamTexture"
-													sleepy_cham_texture.Face = Enum.NormalId.Front
-													sleepy_cham_texture.StudsPerTileU = 1
-													sleepy_cham_texture.StudsPerTileV = 1
-													sleepy_cham_texture.Parent = parent
+												local Astral_cham_texture = parent:FindFirstChild("AstralChamTexture")
+												if not (Astral_cham_texture) then
+													Astral_cham_texture = Instance.new("Texture")
+													Astral_cham_texture.Name = "AstralChamTexture"
+													Astral_cham_texture.Face = Enum.NormalId.Front
+													Astral_cham_texture.StudsPerTileU = 1
+													Astral_cham_texture.StudsPerTileV = 1
+													Astral_cham_texture.Parent = parent
 												end
-												sleepy_cham_texture.Texture = "rbxassetid://" .. vm_chams_style_ref.texture
-												sleepy_cham_texture.Color3 = vm_chams_style_ref.colour
+												Astral_cham_texture.Texture = "rbxassetid://" .. vm_chams_style_ref.texture
+												Astral_cham_texture.Color3 = vm_chams_style_ref.colour
 											end
 											local changed_signal = parent:GetPropertyChangedSignal("Material")
 											local connect = changed_signal.Connect
@@ -50968,7 +50963,7 @@ return (function(...)
 															instance.Color = r8_10.color
 															instance.Transparency = r8_10.transparency
 															R_1[11] = instance
-															R_1[10] = instance.FindFirstChild(R_1[11], "SleepyChamTexture")
+															R_1[10] = instance.FindFirstChild(R_1[11], "AstralChamTexture")
 															if not R_1[10] then
 																loop_exit_4 = 2
 																break
@@ -55841,7 +55836,7 @@ return (function(...)
 											local c859 = (...)
 											do
 												return function(...)
-													local instance = getgenv().SleepyHitParticles
+													local instance = getgenv().AstralHitParticles
 													if (typeof(instance)) ~= "Instance" then
 														do return end
 													end
@@ -55849,7 +55844,7 @@ return (function(...)
 														do return end
 													end
 													-- [fix 11-08 D_tracers_sounds_hud] RECONSTRUCTED from the n2 lift (build 0024) of the same factory (was a stub that only
-													-- returned): the template part from the Rivals ESP Library's "particles" folder (getgenv().SleepyHitParticles, set by the
+													-- returned): the template part from the Rivals ESP Library's "particles" folder (getgenv().AstralHitParticles, set by the
 													-- ESP library this build loads) is cloned, made invisible, mounted on the hit part with hit_pack_mount ("weld to player"),
 													-- MainEmitter/Charged get the hit pack colours, every emitter bursts once (EmitCount attribute, else Rate / 4 clamped 1..60)
 													-- after its EmitDelay attribute, and the clone is destroyed after the last particle has died
@@ -59485,7 +59480,7 @@ return (function(...)
 									r213.accent_refreshers = R[4]
 									shake = table.insert
 									shake(r213.accent_refreshers, cosmetic_ui_repaint)
-									MUSIC_PLAYER_URL = "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20Music%20Player.lua"
+									MUSIC_PLAYER_URL = "https://raw.githubusercontent.com/AstralScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20Music%20Player.lua"
 									shake = music_player
 									if not shake then
 										shake = {}
@@ -59579,7 +59574,7 @@ return (function(...)
 												pcall(function()
 													local notifications = c1100.notifications
 													notifications:create_notification({
-														name = "Astal.gg",
+														name = "Astra.gg",
 														info = "music player failed to load",
 														lifetime = 5,
 													})
@@ -59653,7 +59648,7 @@ return (function(...)
 												local notifications = c1104.notifications
 												local createNotification = notifications.create_notification
 												local object = {}
-												object.name = "Astal.gg"
+												object.name = "Astra.gg"
 												object.info = "music player settings cleared"
 												object.lifetime = 3
 												createNotification(notifications, object)
@@ -65997,7 +65992,7 @@ return (function(...)
 											end
 											local ok, err = pcall(object._hookStartShooting, object)
 											if not ok then
-												warn("[sleepy] silent aim _hookStartShooting: " .. tostring(err))
+												warn("[Astral] silent aim _hookStartShooting: " .. tostring(err))
 											end
 											-- counted as hooked even after an error: a second _hookStartShooting would wrap the redirect in itself
 											object._shooting_hooked = true
