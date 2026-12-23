@@ -2084,8 +2084,8 @@ end)() then return end
 --[==[AT:END]==]
 -- network (Rivals) - astra.cc cracked by lola readable build (drop sha256 f559b4c789645342), ported by tools/port_sleepy_rivals.py
 -- The menu library is Sleepy's "Rivals UI Library.lua" (SleepyScriptsHolderAntiSkids/storage @ 7bdeb568, sha256 5c921535f73b23de),
--- embedded here (SLEEPY_UI_SOURCE) instead of fetched at run time, with the Network Hub's config auto save / auto load
--- ported into it (config_store, in its prelude) and "auto load script" queueing the Network Hub loader.
+-- embedded here (SLEEPY_UI_SOURCE) instead of fetched at run time, with the Astral.cc's config auto save / auto load
+-- ported into it (config_store, in its prelude) and "auto load script" queueing the Astral.cc loader.
 -- Below the library is the drop itself; its only seams are marked [network].
 local SLEEPY_UI_SOURCE = [=[if LPH_OBFUSCATED == nil then
     local assert = assert
@@ -2574,7 +2574,7 @@ getgenv().persist_menu_bind = function(bind)
     end
 end
 
--- [network] config auto save / auto load, ported from the Network Hub's Obsidian menu (Scripts\UISettings.lua and
+-- [network] config auto save / auto load, ported from the Astral.cc's Obsidian menu (Scripts\UISettings.lua and
 -- Scripts\GameBootstrap.lua). Sleepy's auto load only armed when a config had been clicked in the list at the moment
 -- the toggle went on, switched itself off on the next start when that never happened, and nothing was saved unless
 -- save / overwrite was pressed. Now it works like the hub's menu:
@@ -9096,7 +9096,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
                 if not paid then return end
 
-                -- [network] the Network Hub loader (it routes RIVALS to this script), not Sleepy's loader, which was handed the
+                -- [network] the Astral.cc loader (it routes RIVALS to this script), not Sleepy's loader, which was handed the
                 -- customer's Network key. The key is replayed when there is one, so a keyed session stays keyed after the teleport.
                 local key = type(script_key) == "string" and script_key ~= "" and ("script_key=" .. string.format("%q", script_key) .. ";\n") or ""
 
@@ -15126,7 +15126,7 @@ if Mobile ~= Enum.PreferredInput.Touch then
 
                 if not paid then return end
 
-                -- [network] the Network Hub loader (it routes RIVALS to this script), not Sleepy's loader, which was handed the
+                -- [network] the Astral.cc loader (it routes RIVALS to this script), not Sleepy's loader, which was handed the
                 -- customer's Network key. The key is replayed when there is one, so a keyed session stays keyed after the teleport.
                 local key = type(script_key) == "string" and script_key ~= "" and ("script_key=" .. string.format("%q", script_key) .. ";\n") or ""
 
@@ -24918,7 +24918,7 @@ return (function(...)
 			local open = lib.menu_bind.set
 			getgenv().silent_load_block = false
 			open(true)
-			lib.notifications:create_notification({ name = "network hub", info = "already running - menu opened", lifetime = 4 })
+			lib.notifications:create_notification({ name = "Astral.cc", info = "already running - menu opened", lifetime = 4 })
 		end)
 		do return end
 	end
