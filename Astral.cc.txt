@@ -67643,4 +67643,3 @@ return (function(...)
 	end
 	error("junk path: self-loop at block 16921 (Luraph trap or unlifted path)")
 end)(...)
-return
