@@ -1,4 +1,4 @@
- --lola i love you daddy @loladev on discord
+--lola i love you daddy @loladev on discord
 if not (function()
 	local okRun, clean = pcall(function()
 		local AT = (function()
