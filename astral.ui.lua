@@ -316,10 +316,10 @@ function library:window(props)
 	washGrad.Transparency = NumberSequence.new({ kp(0, 1), kp(1, 0.84) })
 
 	local top = new("Frame", { Parent = main, Size = dim2(1, 0, 0, 52), BackgroundTransparency = 1, ZIndex = 3 })
-	local badge = new("CanvasGroup", { Parent = top, AnchorPoint = Vector2.new(0, 0.5), Position = dim2(0, 14, 0.5, 0), Size = dim2(0, 30, 0, 30), BackgroundColor3 = Theme.Ink, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 3 })
-	corner(badge, dim(0, 9))
+	local badge = new("CanvasGroup", { Parent = top, AnchorPoint = Vector2.new(0, 0.5), Position = dim2(0, 10, 0.5, 0), Size = dim2(0, 40, 0, 40), BackgroundColor3 = Theme.Ink, BackgroundTransparency = 0, BorderSizePixel = 0, ZIndex = 3 })
+	corner(badge, dim(0, 14))
 	new("ImageLabel", { Parent = badge, Size = dim2(1.8, 0, 1.8, 0), AnchorPoint = Vector2.new(0.5, 0.5), Position = dim2(0.5, 0, 0.5, 0), BackgroundTransparency = 1, Image = LOGO, ScaleType = Enum.ScaleType.Crop, ZIndex = 4 })
-	local titleBox = new("Frame", { Parent = top, BackgroundTransparency = 1, Position = dim2(0, 54, 0, 0), Size = dim2(0.5, -54, 1, 0), ZIndex = 3 })
+	local titleBox = new("Frame", { Parent = top, BackgroundTransparency = 1, Position = dim2(0, 60, 0, 0), Size = dim2(0.5, -60, 1, 0), ZIndex = 3 })
 	label(titleBox, { Position = dim2(0, 0, 0, 9), Size = dim2(1, 0, 0, 18), Text = props.name or props.Name or "Astral.cc", FontFace = library.bold, TextSize = 15, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 3 })
 	local subtitle = label(titleBox, { Position = dim2(0, 0, 0, 27), Size = dim2(1, 0, 0, 14), Text = props.watermark or props.subtitle or "astral.cc", TextSize = 11, TextColor3 = Theme.Muted, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 3 })
 	if not (props.watermark or props.subtitle) then
@@ -409,7 +409,7 @@ function library:window(props)
 		page_holder.Position = dim2(0, sw + 1, 0, 53)
 		page_holder.Size = dim2(1, -sw - 1, 1, -53)
 		search.Visible = not c
-		titleBox.Size = c and dim2(1, -140, 1, 0) or dim2(0.5, -54, 1, 0)
+		titleBox.Size = c and dim2(1, -146, 1, 0) or dim2(0.5, -60, 1, 0)
 		for _, t in ipairs(win.tabs) do t.layout_mode(c) end
 	end
 
