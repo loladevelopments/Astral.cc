@@ -4,7 +4,7 @@ local http_service = game:GetService("HttpService")
 local run_service = game:GetService("RunService")
 local lighting = game:GetService("Lighting")
 
-local LOGO = "rbxassetid://103513025118149"
+local LOGO = "rbxassetid://107322286950363"
 
 local genv = getgenv and getgenv() or _G
 if genv.AstralUI and type(genv.AstralUI.Unload) == "function" then
@@ -204,7 +204,7 @@ end
 local function icon(name, fallback)
 	local holder = new("Frame", { BackgroundTransparency = 1, Size = dim2(0, 16, 0, 16) })
 	if not name then return holder end
-	if name:match("^rbxassetid://") or name:match("^%d+$") then
+	if name:match("^rbxassetid://") or name:match("^%d+$") or name:match("^rbxthumb://") then
 		new("ImageLabel", { Parent = holder, BackgroundTransparency = 1, Size = dim2(1, 0, 1, 0), Image = name:match("^%d+$") and ("rbxassetid://" .. name) or name })
 		return holder
 	end
