@@ -316,10 +316,9 @@ function library:window(props)
 	washGrad.Transparency = NumberSequence.new({ kp(0, 1), kp(1, 0.84) })
 
 	local top = new("Frame", { Parent = main, Size = dim2(1, 0, 0, 52), BackgroundTransparency = 1, ZIndex = 3 })
-	local badge = new("Frame", { Parent = top, AnchorPoint = Vector2.new(0, 0.5), Position = dim2(0, 14, 0.5, 0), Size = dim2(0, 30, 0, 30), BackgroundColor3 = WHITE, ZIndex = 3 })
+	local badge = new("Frame", { Parent = top, AnchorPoint = Vector2.new(0, 0.5), Position = dim2(0, 14, 0.5, 0), Size = dim2(0, 30, 0, 30), BackgroundColor3 = Theme.Ink, BackgroundTransparency = 0, ClipsDescendants = true, ZIndex = 3 })
 	corner(badge, dim(0, 9))
-	accent_gradient(badge, 45)
-	new("ImageLabel", { Parent = badge, Size = dim2(1, 0, 1, 0), BackgroundTransparency = 1, Image = LOGO, ScaleType = Enum.ScaleType.Fit, ZIndex = 4 })
+	new("ImageLabel", { Parent = badge, Size = dim2(1.45, 0, 1.45, 0), AnchorPoint = Vector2.new(0.5, 0.5), Position = dim2(0.5, 0, 0.5, 0), BackgroundTransparency = 1, Image = LOGO, ScaleType = Enum.ScaleType.Crop, ZIndex = 4 })
 	local titleBox = new("Frame", { Parent = top, BackgroundTransparency = 1, Position = dim2(0, 54, 0, 0), Size = dim2(0.5, -54, 1, 0), ZIndex = 3 })
 	label(titleBox, { Position = dim2(0, 0, 0, 9), Size = dim2(1, 0, 0, 18), Text = props.name or props.Name or "Astral.cc", FontFace = library.bold, TextSize = 15, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 3 })
 	local subtitle = label(titleBox, { Position = dim2(0, 0, 0, 27), Size = dim2(1, 0, 0, 14), Text = props.watermark or props.subtitle or "astral.cc", TextSize = 11, TextColor3 = Theme.Muted, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 3 })
@@ -506,17 +505,15 @@ function library:window(props)
 		end
 	end)
 
-
 	track(uis.InputBegan:Connect(function(i, gpe)
 		if not gpe and i.KeyCode == toggleKey and not win._pickingKey then win.toggle_menu() end
 	end))
 
-	local openBtn = new("TextButton", { Parent = screen, Size = dim2(0, 50, 0, 50), BackgroundColor3 = WHITE, Text = "", AutoButtonColor = false, ZIndex = 40,
+	local openBtn = new("TextButton", { Parent = screen, Size = dim2(0, 50, 0, 50), BackgroundColor3 = Theme.Ink, Text = "", AutoButtonColor = false, ClipsDescendants = true, ZIndex = 40,
 		Position = settings.openPos and dim2(0, settings.openPos[1], 0, settings.openPos[2]) or dim2(0, 16, 0.5, -25) })
 	pill(openBtn)
-	accent_gradient(openBtn, 45)
 	edge(openBtn, 0.4, 0.7)
-	new("ImageLabel", { Parent = openBtn, Size = dim2(0.7, 0, 0.7, 0), AnchorPoint = Vector2.new(0.5, 0.5), Position = dim2(0.5, 0, 0.5, 0), BackgroundTransparency = 1, Image = LOGO, ScaleType = Enum.ScaleType.Fit, ZIndex = 41 })
+	new("ImageLabel", { Parent = openBtn, Size = dim2(1.45, 0, 1.45, 0), AnchorPoint = Vector2.new(0.5, 0.5), Position = dim2(0.5, 0, 0.5, 0), BackgroundTransparency = 1, Image = LOGO, ScaleType = Enum.ScaleType.Crop, ZIndex = 41 })
 	local function clamp_open_button()
 		local s, p = screen.AbsoluteSize, openBtn.AbsolutePosition
 		if s.X < 60 or s.Y < 60 then return end
@@ -1606,10 +1603,9 @@ function library:discord_prompt(invite)
 	local glow = new("Frame", { Parent = card, Size = dim2(1, 0, 0, 90), BackgroundColor3 = WHITE, BorderSizePixel = 0 })
 	local gg = accent_gradient(glow, 90)
 	gg.Transparency = NumberSequence.new({ kp(0, 0.55), kp(1, 1) })
-	local badge = new("Frame", { Parent = card, Position = dim2(0, 18, 0, 18), Size = dim2(0, 42, 0, 42), BackgroundColor3 = WHITE })
+	local badge = new("Frame", { Parent = card, Position = dim2(0, 18, 0, 18), Size = dim2(0, 42, 0, 42), BackgroundColor3 = Theme.Ink, ClipsDescendants = true })
 	corner(badge, dim(0, 12))
-	accent_gradient(badge, 45)
-	new("ImageLabel", { Parent = badge, Size = dim2(0.8, 0, 0.8, 0), AnchorPoint = Vector2.new(0.5, 0.5), Position = dim2(0.5, 0, 0.5, 0), BackgroundTransparency = 1, Image = LOGO, ScaleType = Enum.ScaleType.Fit })
+	new("ImageLabel", { Parent = badge, Size = dim2(1.45, 0, 1.45, 0), AnchorPoint = Vector2.new(0.5, 0.5), Position = dim2(0.5, 0, 0.5, 0), BackgroundTransparency = 1, Image = LOGO, ScaleType = Enum.ScaleType.Crop })
 	label(card, { Position = dim2(0, 72, 0, 18), Size = dim2(1, -110, 0, 22), Text = "Join the Astral Discord", FontFace = library.bold, TextSize = 17 })
 	local link = label(card, { Position = dim2(0, 72, 0, 41), Size = dim2(1, -110, 0, 18), Text = (invite:gsub("^https?://", "")), TextSize = 13 })
 	on_theme(function() link.TextColor3 = Theme.Accent2 end)
